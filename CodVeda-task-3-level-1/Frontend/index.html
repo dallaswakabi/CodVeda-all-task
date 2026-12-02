@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Management Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">U</span>
+            <h2>UserManager</h2>
+        </div>
+
+        <span class="api-status">
+            <span class="status-dot"></span>
+            API Dashboard
+        </span>
+    </header>
+
+    <main class="container">
+
+        <!-- Page heading -->
+        <section class="page-heading">
+            <div>
+                <p class="eyebrow">USER MANAGEMENT</p>
+                <h1>Manage your users</h1>
+                <p class="subtitle">
+                    Create, view, update and delete users from your API.
+                </p>
+            </div>
+
+            <button class="primary-btn" id="addUserBtn">
+                + Add New User
+            </button>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span>Total Users</span>
+                <h2 id="totalUsers">0</h2>
+                <p>Registered users</p>
+            </div>
+
+            <div class="stat-card">
+                <span>API Status</span>
+                <h2 id="apiStatus">Checking...</h2>
+                <p>Backend connection</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Operations</span>
+                <h2 id="operations">0</h2>
+                <p>Successful actions</p>
+            </div>
+
+        </section>
+
+        <!-- Notification -->
+        <div id="notification" class="notification"></div>
+
+        <!-- User form -->
+        <section class="form-card" id="userFormSection">
+
+            <div class="section-heading">
+                <div>
+                    <h2 id="formTitle">Add New User</h2>
+                    <p>Enter the user's information below.</p>
+                </div>
+
+                <button id="closeFormBtn" class="close-btn">
+                    &times;
+                </button>
+            </div>
+
+            <form id="userForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Enter full name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter email address"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input
+                            type="number"
+                            id="age"
+                            placeholder="Enter age"
+                            min="1"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="cancelBtn" class="secondary-btn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" id="submitBtn" class="primary-btn">
+                        Save User
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Users table -->
+        <section class="table-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>All Users</h2>
+                    <p>Manage your registered users.</p>
+                </div>
+
+                <button id="refreshBtn" class="secondary-btn">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>USER</th>
+                            <th>EMAIL</th>
+                            <th>AGE</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="usersTableBody">
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                Loading users...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 UserManager. Built by Abdallah.</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
